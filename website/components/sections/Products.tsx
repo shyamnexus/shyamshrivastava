@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProjectCardMedia from "@/components/projects/ProjectCardMedia";
 import Section from "@/components/common/Section";
 import SectionHeader from "@/components/common/SectionHeader";
 import TechBadge from "@/components/common/TechBadge";
@@ -17,41 +18,28 @@ export default function Products() {
       />
 
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((product) => {
-          const content = (
-            <>
-              <div aria-hidden="true" className="text-5xl">
-                {product.emoji}
-              </div>
-
-              <h3 className="mt-4 text-2xl font-bold">{product.title}</h3>
-
+        {projects.map((product) => (
+          <article
+            key={product.title}
+            className="rounded-2xl border border-slate-800 bg-slate-900 p-6 transition-colors hover:border-blue-500 focus-within:border-blue-500"
+          >
+            <Link
+              href={`/projects/${product.slug}`}
+              aria-label={`Case study: ${product.title}`}
+              className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            >
+              <ProjectCardMedia project={product} />
+              <h3 className="text-2xl font-bold">{product.title}</h3>
               <p className="mt-2 text-blue-400">{product.company}</p>
-
               <p className="mt-4 text-slate-400">{product.summary}</p>
-
               <div className="mt-6 flex flex-wrap gap-2">
                 {product.technologies.map((tech) => (
                   <TechBadge key={tech} text={tech} variant="muted" />
                 ))}
               </div>
-            </>
-          );
-
-          return (
-            <article
-              key={product.title}
-              className="rounded-2xl border border-slate-800 bg-slate-900 p-6 transition-colors hover:border-blue-500 focus-within:border-blue-500"
-            >
-              <Link
-                href={`/projects/${product.slug}`}
-                className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-              >
-                {content}
-              </Link>
-            </article>
-          );
-        })}
+            </Link>
+          </article>
+        ))}
       </div>
     </Section>
   );

@@ -2,9 +2,9 @@ import Image from "next/image";
 import ButtonLink from "@/components/common/ButtonLink";
 
 const metrics = [
-  { value: "20+", label: "Years Experience" },
+  { value: "18+", label: "Years Experience" },
   { value: "40+", label: "Products" },
-  { value: "12+", label: "Engineers Led" },
+  { value: "12", label: "Engineers Led" },
   { value: "4", label: "Industry Domains" },
 ];
 
@@ -36,15 +36,15 @@ export default function Hero() {
             Engineering Leader
           </p>
 
-          <h1 className="text-4xl font-extrabold leading-tight text-white sm:text-5xl md:text-7xl">
-            Building
-            <br />
-            Intelligent
-            <br />
-            Embedded Products
+          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl md:text-7xl">
+            Shyam Shrivastava
           </h1>
 
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-slate-400">
+          <p className="mt-4 text-2xl font-semibold leading-snug text-slate-200 sm:text-3xl md:text-4xl">
+            Building Intelligent Embedded Products
+          </p>
+
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-400">
             I help organizations build secure, scalable embedded products—
             from firmware and Linux BSPs to cloud-connected IoT platforms—
             while leading engineering teams that deliver reliable,

@@ -42,12 +42,16 @@ export function createMetadata({
 }: CreateMetadataOptions = {}): Metadata {
   const url = absoluteUrl(path);
   const defaultTitle = `${site.name} | ${site.title}`;
-  const resolvedTitle = title
-    ? path === "/"
+  // Home must always set an absolute title. Omitting `title` previously
+  // returned `undefined` and wiped the root layout default in the browser.
+  const resolvedTitle =
+    path === "/"
       ? { absolute: defaultTitle }
       : title
-    : undefined;
-  const socialTitle = title ? `${title} | ${site.name}` : defaultTitle;
+        ? title
+        : undefined;
+  const socialTitle =
+    path === "/" || !title ? defaultTitle : `${title} | ${site.name}`;
 
   return {
     title: resolvedTitle,

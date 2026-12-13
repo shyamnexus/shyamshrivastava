@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getPublishedPlaybooks } from "@/data/playbooks";
 import { projects } from "@/data/projects";
 import { getSiteUrl } from "@/lib/seo";
 
@@ -14,8 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
   const projectRoutes = projects.map((project) => `/projects/${project.slug}`);
+  const playbookRoutes = getPublishedPlaybooks().map(
+    (playbook) => `/playbook/${playbook.slug}`,
+  );
 
-  return [...staticRoutes, ...projectRoutes].map((path) => ({
+  return [...staticRoutes, ...projectRoutes, ...playbookRoutes].map((path) => ({
     url: path === "/" ? siteUrl : `${siteUrl}${path}`,
     lastModified,
     changeFrequency: path === "/" ? "weekly" : "monthly",
