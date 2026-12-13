@@ -9,24 +9,28 @@ import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
 
 const highlights = [
   {
-    company: "Honeywell Technologies",
-    role: "Project Lead (2024 – Present)",
+    company: "Honeywell",
+    role: "Project Lead (Feb 2024 – Present)",
     description:
-      "Leading Embedded Linux, AI Surveillance, Smart Medical Devices, Fire Safety and Connected IoT product development.",
+      "Leading a 12-member team on Linux IP camera platforms, fire-panel cost optimization, and Wi‑Fi wearable vitals devices—architecture, DFMEA, cybersecurity, and STQC / BIS-ER certification.",
   },
   {
     company: "SaiAgrotel",
-    role: "Technical Manager (2018 – 2024)",
+    role: "Manager Technical (2016 – 2024)",
     description:
-      "Built industrial IoT platforms and led firmware, hardware and cloud engineering teams.",
-  },
-  {
-    company: "NESD Labs",
-    role: "Founder & Embedded Consultant",
+      "Led global firmware, electrical, and mechanical engineers delivering plant automation and industrial IoT products through stage-gate NPD.",
   },
   {
     company: "Precise Technology",
-    role: "Founder & Embedded Consultant",
+    role: "Senior Design Engineer (2012 – 2016)",
+    description:
+      "Embedded design for automotive durability testing, structural analysis, and data-acquisition systems.",
+  },
+  {
+    company: "NESD Labs / Nexus Embedded",
+    role: "Senior R&D Engineer (2008 – 2012)",
+    description:
+      "Custom embedded product development and prototyping for industrial and startup customers.",
   },
 ];
 
@@ -85,12 +89,12 @@ export default function ResumePage() {
             />
 
             <p className="leading-8 text-slate-400">
-              Engineering Leader with more than 20 years of experience building
-              intelligent embedded products across Industrial Automation,
-              Medical Devices, AI Surveillance, Fire Safety, IoT and Embedded
-              Linux platforms. Experienced in leading multidisciplinary
-              engineering teams, product architecture, firmware development,
-              certification, manufacturing and end-to-end product delivery.
+              Technical Project Lead with 18+ years delivering embedded Linux,
+              safety-critical, and security-focused systems across surveillance,
+              fire protection, medical, and industrial domains. Currently leading
+              a 12-member cross-functional team at Honeywell on IP camera
+              platforms, cost-optimized fire panels, and Wi‑Fi wearable health
+              devices—architecture, certification, and predictable delivery.
             </p>
           </div>
 

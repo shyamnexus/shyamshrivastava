@@ -2,45 +2,38 @@ import { JourneyItem } from "@/types/journey";
 
 export const journey: JourneyItem[] = [
   {
-    year: "2006",
-    company: "Transworld Compressor Technology Ltd.",
+    year: "2007",
+    company: "Transworld Compressor Technologies",
     title: "R&D Engineer",
     description:
-      "Started my engineering career designing embedded electronics and developing a strong foundation in product design, hardware, and firmware engineering.",
+      "Started my engineering career designing embedded electronics and building a foundation in product design, hardware, and firmware engineering.",
   },
   {
-    year: "2010",
-    company: "NESD Labs",
-    title: "Founder & Embedded Consultant",
+    year: "2008",
+    company: "NESD Labs / Nexus Embedded",
+    title: "Senior R&D Engineer",
     description:
-      "Established NESD Labs, delivering embedded system design, product prototyping, and engineering consulting for startups and industrial clients.",
+      "Developed custom embedded systems, product prototypes, and engineering solutions for startups and industrial customers.",
   },
   {
     year: "2012",
     company: "Precise Technology",
-    title: "Founder & Embedded Consultant",
+    title: "Senior Design Engineer",
     description:
-      "Designed and developed embedded systems for automobile durability testing and structural analysis. Delivered custom data acquisition, sensing, and embedded control solutions for automotive engineering applications.",
+      "Designed embedded systems for automobile durability testing and structural analysis, including data acquisition, sensing, and control solutions.",
   },
   {
     year: "2016",
     company: "SaiAgrotel",
-    title: "Senior Firmware Engineer",
+    title: "Manager Technical",
     description:
-      "Developed embedded firmware and IoT solutions for industrial automation and connected devices, contributing to multiple commercial products.",
-  },
-  {
-    year: "2018",
-    company: "SaiAgrotel",
-    title: "Technical Manager",
-    description:
-      "Led multidisciplinary engineering teams, driving product architecture, firmware development, hardware integration, and successful product delivery from concept to production.",
+      "Led firmware and hardware teams delivering plant automation and industrial IoT products, owning requirements, delivery, customer engagement, and technology roadmap.",
   },
   {
     year: "2024",
     company: "Honeywell",
     title: "Project Lead",
     description:
-      "Leading cross-functional engineering teams developing Embedded Linux platforms, AI surveillance cameras, fire safety systems, wearable medical devices, and connected IoT solutions while driving product architecture and technical strategy.",
+      "Leading a 12-member cross-functional team on Embedded Linux IP cameras, fire-panel cost optimization, and Wi‑Fi wearable health devices—architecture, certification, and delivery.",
   },
 ];

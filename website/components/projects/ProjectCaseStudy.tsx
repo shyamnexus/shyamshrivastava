@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, Network } from "lucide-react";
@@ -7,6 +8,7 @@ import Section from "@/components/common/Section";
 import SectionHeader from "@/components/common/SectionHeader";
 import TechBadge from "@/components/common/TechBadge";
 import { getProjectBySlug } from "@/data/projects";
+import { getProjectVisual } from "@/lib/project-visual";
 import type { ProjectCaseStudy as ProjectCaseStudyData } from "@/types/project";
 
 interface ProjectCaseStudyProps {
@@ -93,6 +95,10 @@ export default function ProjectCaseStudy({
   const relatedProjects = project.relatedProjects
     .map(getProjectBySlug)
     .filter((related) => related !== undefined);
+  const visual = getProjectVisual(project.slug);
+  const domain =
+    project.facts.find((fact) => fact.label === "Domain")?.value ??
+    project.company;
 
   return (
     <main id="main-content">
@@ -117,6 +123,84 @@ export default function ProjectCaseStudy({
             ← Back to Projects
           </ButtonLink>
         </div>
+
+        {project.images?.hero ? (
+          <figure className="relative mt-12 overflow-hidden rounded-3xl border border-slate-800 bg-slate-950">
+            <div className={`h-1.5 bg-gradient-to-r ${visual.bar}`} />
+            <div className="relative aspect-[16/10] w-full">
+              <Image
+                src={project.images.hero}
+                alt={project.images.alt ?? project.title}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 1100px"
+                className="object-cover"
+              />
+            </div>
+            {project.images.gallery && project.images.gallery.length > 0 && (
+              <div className="grid gap-3 border-t border-slate-800 bg-slate-950 p-3 sm:grid-cols-2 sm:p-4">
+                {project.images.gallery.map((src) => (
+                  <div
+                    key={src}
+                    className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-800"
+                  >
+                    <Image
+                      src={src}
+                      alt={`${project.title} detail`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+            <figcaption className="sr-only">
+              Hardware photos for {project.title}.
+            </figcaption>
+          </figure>
+        ) : (
+          <figure
+            className={`relative mt-12 overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br ${visual.panel}`}
+          >
+            <div className={`h-1.5 bg-gradient-to-r ${visual.bar}`} />
+            <div
+              aria-hidden="true"
+              className={`absolute -right-10 top-8 size-56 rounded-full blur-3xl ${visual.glow}`}
+            />
+            <div className="relative grid gap-8 px-6 py-10 sm:px-10 lg:grid-cols-[1fr_1.2fr] lg:items-end">
+              <div>
+                <p
+                  className={`text-xs font-semibold uppercase tracking-[0.25em] ${visual.text}`}
+                >
+                  {domain}
+                </p>
+                <p aria-hidden="true" className="mt-6 text-7xl">
+                  {project.emoji}
+                </p>
+                <p className="mt-6 max-w-sm text-sm leading-6 text-slate-400">
+                  Subsystem map for {project.title}.
+                </p>
+              </div>
+              <ul
+                aria-label="Architecture highlights"
+                className="grid gap-3 sm:grid-cols-2"
+              >
+                {project.architecture.components.map((component) => (
+                  <li
+                    key={component}
+                    className="rounded-xl border border-slate-700/80 bg-slate-950/70 px-4 py-3 text-sm font-medium text-slate-200 backdrop-blur"
+                  >
+                    {component}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figcaption className="sr-only">
+              Visual overview of the {project.title} platform architecture.
+            </figcaption>
+          </figure>
+        )}
       </PageHero>
 
       <Section
@@ -208,8 +292,7 @@ export default function ProjectCaseStudy({
           </ol>
 
           <figcaption className="mt-6 text-sm leading-6 text-slate-400">
-            Conceptual subsystem flow. Detailed diagrams can be added here
-            without changing the case-study layout.
+            Conceptual subsystem flow across the product platform.
           </figcaption>
         </figure>
       </CaseStudySection>
@@ -259,6 +342,7 @@ export default function ProjectCaseStudy({
             <Link
               key={related.slug}
               href={`/projects/${related.slug}`}
+              aria-label={`Case study: ${related.title}`}
               className="group rounded-2xl border border-slate-800 bg-slate-900 p-6 transition hover:border-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               <span aria-hidden="true" className="text-3xl">

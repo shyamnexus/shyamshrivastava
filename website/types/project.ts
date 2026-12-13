@@ -13,6 +13,15 @@ export interface ProjectArchitecture {
   components: string[];
 }
 
+export interface ProjectImages {
+  /** Main card + case-study hero image path under /public */
+  hero: string;
+  /** Optional additional gallery images */
+  gallery?: string[];
+  /** Short alt text; defaults to project title */
+  alt?: string;
+}
+
 export interface ProjectCaseStudy {
   slug: string;
   emoji: string;
@@ -20,6 +29,7 @@ export interface ProjectCaseStudy {
   company: string;
   summary: string;
   seoDescription: string;
+  images?: ProjectImages;
   overview: string[];
   facts: ProjectFact[];
   problemStatement: string[];
