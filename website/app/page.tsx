@@ -5,7 +5,8 @@ import Products from "@/components/sections/Products";
 import Leadership from "@/components/sections/Leadership";
 import CompanyLogos from "@/components/sections/CompanyLogos";
 import Contact from "@/components/sections/Contact";
-import { createMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
+import { createMetadata, profilePageJsonLd } from "@/lib/seo";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = createMetadata({
@@ -17,6 +18,7 @@ export const metadata: Metadata = createMetadata({
 export default function Home() {
   return (
     <main id="main-content">
+      <JsonLd data={profilePageJsonLd()} />
       <Hero />
       <CompanyLogos />
       <Journey />

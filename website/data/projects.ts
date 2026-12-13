@@ -17,7 +17,7 @@ export const projects = [
     summary:
       "In-house Embedded Linux IP camera platform for regulated deployments—secure boot, TPM hardening, H.264/H.265, ONVIF, edge AI, and STQC / BIS-ER certification.",
     seoDescription:
-      "Case study of Honeywell's Linux IP camera platform with Yocto/Buildroot BSP, secure boot, TPM, H.264/H.265, ONVIF, edge AI, and STQC / BIS-ER certification.",
+      "AI IP camera case study: Embedded Linux (Yocto/Buildroot), secure boot, TPM, ONVIF, edge AI, and STQC / BIS-ER certification for regulated surveillance platforms.",
     overview: [
       "Led development of an indigenous Linux-based IP camera platform for enterprise and regulated surveillance deployments.",
       "The platform combined a reusable BSP, media pipeline, cybersecurity controls, edge analytics, and certification-ready update flows across hardware variants.",
@@ -122,7 +122,7 @@ export const projects = [
     summary:
       "Wi‑Fi–enabled rechargeable wearable for ECG, SpO2, heart rate, and temperature monitoring with secure cloud synchronization.",
     seoDescription:
-      "Case study of a Wi‑Fi wearable vitals monitor using ESP32-S3, biosensors, MQTT/TCP, power-optimized firmware, and secure health-data sync.",
+      "Medical wearable smart patch case study: ESP32 Wi‑Fi firmware for ECG, SpO2, heart rate, and temperature with power optimization and secure cloud sync.",
     overview: [
       "Architected MCU-based firmware for a Wi‑Fi–enabled wearable monitoring device integrating ECG, SpO2, heart rate, and skin-temperature sensing.",
       "The product needed dependable acquisition, power-efficient recharge cycles, and secure remote synchronization for sensitive health data.",
@@ -225,7 +225,7 @@ export const projects = [
     summary:
       "Cost-optimization initiative for a safety-critical fire panel—BOM reduction without compromising compliance, reliability, or certification readiness.",
     seoDescription:
-      "Case study of Honeywell fire panel cost optimization using STM32, DFMEA, schematic/firmware review, and ~10–15% BOM reduction while preserving safety compliance.",
+      "Fire alarm panel cost-optimization case study: STM32 firmware/hardware DFMEA, schematic review, and ~10–15% BOM reduction without weakening safety compliance.",
     overview: [
       "Led the VECE cost-optimization initiative for a fire panel, analyzing hardware and firmware architecture for savings that would not weaken safety compliance.",
       "The work balanced BOM targets with certification constraints, reliability requirements, and validation planning for regulatory fire-safety standards.",
@@ -327,7 +327,7 @@ export const projects = [
     summary:
       "Industrial belt-scale integrator for mining conveyor belts—rate and totalized weight control, field connectivity, and dependable operation in harsh quarry environments.",
     seoDescription:
-      "Case study of a mining conveyor belt scale integrator with Embedded C, RTOS, Modbus, Ethernet, ADC data acquisition, and PID/blending control for plant automation.",
+      "Belt scale integrator case study for mining conveyors: Embedded C/RTOS weighing firmware, Modbus/Ethernet plant connectivity, and harsh-environment industrial IoT.",
     overview: [
       "Delivered a belt-scale integrator used to monitor weight and rate of material transferred on mining conveyor belts, including blending control in master–slave configurations.",
       "The product had to survive outdoor conveyor installations while providing stable acquisition, local HMI control, and industrial protocol connectivity for plant systems.",
@@ -432,7 +432,7 @@ export const projects = [
     summary:
       "Embedded data-acquisition systems for automobile durability testing, structural analysis, and dependable engineering measurement.",
     seoDescription:
-      "Case study of embedded automotive test systems using sensors, CAN, synchronized data acquisition, and rugged data logging.",
+      "Automotive test systems case study: embedded data acquisition, CAN, synchronized sensors, calibration, and rugged logging for durability testing.",
     overview: [
       "The systems acquired synchronized sensor and vehicle data during durability and structural tests in demanding environments.",
       "Engineering priorities included signal integrity, deterministic sampling, rugged operation, and usable field diagnostics.",
@@ -534,7 +534,7 @@ export const projects = [
     summary:
       "IoT home and landscape lighting controls with secure Azure connectivity, AI-assisted scenes, and event-driven automation across rich device features.",
     seoDescription:
-      "Case study of a home automation IoT lighting platform using Embedded C, ESP32/STM32, Azure IoT secure protocols, mobile control, AI scenes, and event management.",
+      "Home automation lighting case study: Embedded C on ESP32/STM32, Azure IoT secure messaging, mobile scene control, and offline/online event automation.",
     overview: [
       "Built a connected home-automation lighting product for landscape and indoor scenes, combining embedded controllers, mobile UX, and secure cloud messaging.",
       "The platform supported rich feature sets—color/scene control, event-driven automation, offline/online operation, and Azure-secured device communication.",

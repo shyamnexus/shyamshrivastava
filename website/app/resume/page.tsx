@@ -35,8 +35,8 @@ const highlights = [
 ];
 
 export const metadata: Metadata = createMetadata({
-  title: "Resume",
-  description: `Resume of ${site.name} — ${site.title} specializing in Embedded Systems, Embedded Linux, IoT, and product development.`,
+  title: "Resume — Embedded Systems Engineering Leader",
+  description: `Resume of ${site.name}, Embedded Systems engineering leader: Embedded Linux, firmware, IoT, medical devices, AI surveillance, and fire-safety product delivery.`,
   path: "/resume",
   type: "profile",
 });

@@ -33,7 +33,7 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 py-20 pb-28 lg:min-h-[90vh] lg:grid-cols-2">
         <div>
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.35em] text-blue-400">
-            Engineering Leader
+            Embedded Systems Engineering Leader
           </p>
 
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl md:text-7xl">
@@ -45,10 +45,9 @@ export default function Hero() {
           </p>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-400">
-            I help organizations build secure, scalable embedded products—
-            from firmware and Linux BSPs to cloud-connected IoT platforms—
-            while leading engineering teams that deliver reliable,
-            production-ready solutions.
+            Embedded Systems engineering leader specializing in Embedded Linux,
+            firmware, IoT platforms, medical wearables, and AI surveillance—
+            leading teams that deliver secure, certification-ready products.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">

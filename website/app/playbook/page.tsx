@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
 export const metadata: Metadata = createMetadata({
   title: "Engineering Playbook",
   description:
-    "Practical checklists, frameworks, and engineering principles for firmware reviews, architecture, DFMEA, hiring, and Embedded Linux bring-up.",
+    "Engineering playbooks by Shyam Shrivastava: firmware code review checklist, embedded architecture review, DFMEA, hiring embedded engineers, and Embedded Linux bring-up.",
   path: "/playbook",
 });
 

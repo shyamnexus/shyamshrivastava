@@ -3,11 +3,11 @@ import type { PlaybookArticle } from "@/types/playbook";
 export const playbooks: PlaybookArticle[] = [
   {
     slug: "firmware-code-review",
-    title: "Firmware Code Review",
+    title: "Firmware Code Review Checklist",
     description:
-      "My checklist for reviewing embedded firmware before release.",
+      "A practical checklist for reviewing embedded firmware before release.",
     seoDescription:
-      "Practical firmware code review checklist covering correctness, reliability, security, hardware integration, and release readiness.",
+      "Firmware code review checklist for embedded products: correctness, watchdog reliability, hardware contracts, security, OTA, and release gates.",
     status: "published",
     intro: [
       "Firmware reviews fail when they only look for style and obvious bugs. Before release, I review for the ways embedded products actually break in the field: race conditions, silent watchdog loops, unsafe assumptions about hardware, and updates that brick devices.",
@@ -70,11 +70,11 @@ export const playbooks: PlaybookArticle[] = [
   },
   {
     slug: "architecture-review",
-    title: "Architecture Review",
+    title: "Embedded Product Architecture Review",
     description:
-      "Questions I ask before approving a product architecture.",
+      "Questions I ask before approving an embedded or IoT product architecture.",
     seoDescription:
-      "Architecture review questions for embedded and IoT products covering platform boundaries, variants, security, reliability, and operability.",
+      "Embedded product architecture review questions covering platform boundaries, hardware variants, security, reliability, OTA, and operability.",
     status: "published",
     intro: [
       "I approve architecture when the team can explain how the product will evolve—not only how the first prototype works. The questions below are the ones I ask before locking a platform direction.",
@@ -124,11 +124,11 @@ export const playbooks: PlaybookArticle[] = [
   },
   {
     slug: "dfmea",
-    title: "DFMEA",
+    title: "DFMEA for Embedded Products",
     description:
-      "A practical approach to Design Failure Mode and Effects Analysis.",
+      "A practical DFMEA approach for hardware and firmware product teams.",
     seoDescription:
-      "Practical DFMEA approach for embedded products covering failure modes, severity, detection, and design controls that teams actually use.",
+      "Practical DFMEA for embedded hardware and firmware: failure modes, severity, detection, design controls, and when to run the analysis.",
     status: "published",
     intro: [
       "DFMEA becomes theater when teams fill spreadsheets after the design is frozen. I use it earlier—as a design conversation that forces clarity on what can fail, how customers get hurt, and which controls belong in hardware, firmware, process, or test.",
@@ -181,9 +181,9 @@ export const playbooks: PlaybookArticle[] = [
     slug: "hiring",
     title: "Hiring Embedded Engineers",
     description:
-      "How I evaluate firmware, Linux and hardware candidates.",
+      "How I evaluate firmware, Embedded Linux, and hardware candidates.",
     seoDescription:
-      "Hiring framework for firmware, Embedded Linux, and hardware engineers covering signal, interviews, and decision quality.",
+      "Hiring embedded engineers framework: signals for firmware and Embedded Linux talent, interview structure, and decision discipline.",
     status: "published",
     intro: [
       "Embedded hiring fails when interviews reward trivia or polished talk without proof of shipped judgment. I hire for people who can debug under uncertainty, respect hardware constraints, and write software that survives the field.",
@@ -235,11 +235,11 @@ export const playbooks: PlaybookArticle[] = [
   },
   {
     slug: "embedded-linux",
-    title: "Embedded Linux Bring-up",
+    title: "Embedded Linux Bring-up Checklist",
     description:
-      "My checklist for BSP and Linux platform development.",
+      "BSP and Linux platform checklist from first boot to production readiness.",
     seoDescription:
-      "Embedded Linux bring-up checklist covering boot, BSP, drivers, security, OTA, and production readiness.",
+      "Embedded Linux bring-up checklist for BSP teams: boot reliability, drivers, secure boot, OTA, observability, and production readiness.",
     status: "published",
     intro: [
       "Linux bring-up is successful when the board becomes a maintainable product platform—not when `login:` first appears. I treat BSP work as product foundation: boot reliability, hardware abstraction, update safety, and observability.",

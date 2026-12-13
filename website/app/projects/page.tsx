@@ -8,9 +8,9 @@ import { projects } from "@/data/projects";
 import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
-  title: "Projects",
+  title: "Embedded Projects & Case Studies",
   description:
-    "Featured embedded products and platforms spanning AI surveillance, medical wearables, fire safety, industrial IoT, and automotive test systems.",
+    "Embedded systems case studies by Shyam Shrivastava: AI IP cameras, medical wearables, fire panels, belt-scale industrial IoT, automotive test, and home automation.",
   path: "/projects",
 });
 

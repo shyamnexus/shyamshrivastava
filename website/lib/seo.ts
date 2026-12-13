@@ -5,16 +5,13 @@ export function getSiteUrl(): string {
   const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
   if (fromEnv) return fromEnv;
 
-  const vercelProduction = process.env.VERCEL_PROJECT_PRODUCTION_URL?.replace(
-    /\/$/,
-    "",
-  );
-  if (vercelProduction) return `https://${vercelProduction}`;
+  // Prefer the configured production origin over *.vercel.app so Google
+  // consolidates ranking signals on the custom domain.
+  if (process.env.VERCEL_ENV === "production" || !process.env.VERCEL_URL) {
+    return site.url.replace(/\/$/, "");
+  }
 
-  const vercelUrl = process.env.VERCEL_URL?.replace(/\/$/, "");
-  if (vercelUrl) return `https://${vercelUrl}`;
-
-  return site.url.replace(/\/$/, "");
+  return `https://${process.env.VERCEL_URL.replace(/\/$/, "")}`;
 }
 
 export function absoluteUrl(path = "/"): string {
@@ -53,6 +50,8 @@ export function createMetadata({
   const socialTitle =
     path === "/" || !title ? defaultTitle : `${title} | ${site.name}`;
 
+  const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
   return {
     title: resolvedTitle,
     description,
@@ -85,6 +84,9 @@ export function createMetadata({
       description,
       images: [image],
     },
+    ...(googleVerification
+      ? { verification: { google: googleVerification } }
+      : {}),
     robots: noIndex
       ? {
           index: false,
@@ -109,12 +111,33 @@ export function personJsonLd() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: site.name,
+    alternateName: ["Shyam Shrivastava Embedded", "Shyam Nexus"],
     jobTitle: site.title,
     description: site.description,
     url: getSiteUrl(),
     email: site.email,
+    image: absoluteUrl("/opengraph-image"),
     sameAs: [site.linkedin, site.github],
-    knowsAbout: [...site.keywords],
+    worksFor: {
+      "@type": "Organization",
+      name: "Honeywell",
+    },
+    knowsAbout: [
+      "Embedded Systems",
+      "Embedded Linux",
+      "Firmware Engineering",
+      "Yocto",
+      "Buildroot",
+      "IoT",
+      "AI Surveillance Cameras",
+      "Medical Wearables",
+      "Fire Safety Systems",
+      "Industrial Automation",
+      "DFMEA",
+      "Engineering Leadership",
+      "STQC",
+      "BIS-ER",
+    ],
   };
 }
 
@@ -122,12 +145,61 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: site.name,
+    name: `${site.name} | ${site.title}`,
+    alternateName: site.name,
     description: site.description,
     url: getSiteUrl(),
     publisher: {
       "@type": "Person",
       name: site.name,
+      url: getSiteUrl(),
+    },
+    inLanguage: "en-US",
+  };
+}
+
+export function profilePageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    name: `${site.name} | ${site.title}`,
+    description: site.description,
+    url: getSiteUrl(),
+    mainEntity: {
+      "@type": "Person",
+      name: site.name,
+      jobTitle: site.title,
+      url: getSiteUrl(),
+    },
+  };
+}
+
+export function articleJsonLd({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    url: absoluteUrl(path),
+    mainEntityOfPage: absoluteUrl(path),
+    author: {
+      "@type": "Person",
+      name: site.name,
+      url: getSiteUrl(),
+      jobTitle: site.title,
+    },
+    publisher: {
+      "@type": "Person",
+      name: site.name,
+      url: getSiteUrl(),
     },
     inLanguage: "en-US",
   };
