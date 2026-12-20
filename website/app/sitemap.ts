@@ -8,6 +8,7 @@ const staticRoutes = [
   "/resume",
   "/playbook",
   "/projects",
+  "/projects/ai-ip-camera/architecture",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

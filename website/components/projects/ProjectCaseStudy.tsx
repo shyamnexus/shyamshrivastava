@@ -295,6 +295,15 @@ export default function ProjectCaseStudy({
             Conceptual subsystem flow across the product platform.
           </figcaption>
         </figure>
+
+        {project.slug === "ai-ip-camera" && (
+          <div className="mt-8">
+            <ButtonLink href="/projects/ai-ip-camera/architecture" size="lg">
+              Explore interactive secured architecture
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </ButtonLink>
+          </div>
+        )}
       </CaseStudySection>
 
       <CaseStudySection
